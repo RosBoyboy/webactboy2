@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <span class="logo-icon">☐</span>
+                <h2>TASKS</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-section="all">
+                        <span class="nav-icon">📋</span>
+                        <span>All Tasks</span>
+                    </li>
+                    <li class="nav-item" data-section="my">
+                        <span class="nav-icon">✓</span>
+                        <span>My Tasks</span>
+                    </li>
+                    <li class="nav-item" data-section="new">
+                        <span class="nav-icon">➕</span>
+                        <span>New Task</span>
+                    </li>
+                    <li class="nav-item" data-section="upcoming">
+                        <span class="nav-icon">📅</span>
+                        <span>Upcoming</span>
+                    </li>
+                    <li class="nav-item" data-section="editing">
+                        <span class="nav-icon">✎</span>
+                        <span>Editing of a task</span>
+                    </li>
+                    <li class="nav-item" data-section="add">
+                        <span class="nav-icon">🔧</span>
+                        <span>Add a New...</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="dashboard-header">
+                <div class="header-left">
+                    <h1 id="pageTitle">All Tasks</h1>
+                    <span class="task-count" id="taskCount">0</span>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search tasks..." 
+                            class="search-input"
+                        >
+                    </div>
+                    <button class="header-btn filter-btn">⚙️ Filter</button>
+                    <button class="header-btn sort-btn">↕️ Sort</button>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- All Tasks Section -->
+                <div class="task-section" id="allTasksSection">
+                    <div class="section-header">
+                        <h3>All Tasks</h3>
+                        <button class="add-section-btn" id="addTaskBtn">+</button>
+                    </div>
+                    <div class="task-grid" id="allTasksList">
+                        <!-- Tasks will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Assign Tasks Section -->
+                <div class="task-section" id="assignTasksSection">
+                    <div class="section-header">
+                        <h3>Assign Tasks</h3>
+                        <span class="more-options">⋯</span>
+                    </div>
+                    <div class="task-grid" id="assignTasksList">
+                        <!-- Tasks will be rendered here -->
+                    </div>
+                </div>
+
+                <!-- Admin Tasks Section -->
+                <div class="task-section" id="adminTasksSection">
+                    <div class="section-header">
+                        <h3>Admin Tasks</h3>
+                        <span class="more-options">⋯</span>
+                    </div>
+                    <div class="task-grid" id="adminTasksList">
+                        <!-- Tasks will be rendered here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal" id="addTaskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Task</h2>
+                <button class="close-btn" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input 
+                    type="text" 
+                    id="modalTaskInput" 
+                    class="form-input" 
+                    placeholder="Task title..."
+                    autocomplete="off"
+                >
+                <select id="modalTaskCategory" class="form-input">
+                    <option value="all">All Tasks</option>
+                    <option value="assign">Assign Tasks</option>
+                    <option value="admin">Admin Tasks</option>
+                </select>
+                <textarea 
+                    id="modalTaskDesc" 
+                    class="form-input" 
+                    rows="3" 
+                    placeholder="Task description..."
+                ></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel" id="cancelModalBtn">Cancel</button>
+                <button class="btn-submit" id="submitTaskBtn">Add Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
